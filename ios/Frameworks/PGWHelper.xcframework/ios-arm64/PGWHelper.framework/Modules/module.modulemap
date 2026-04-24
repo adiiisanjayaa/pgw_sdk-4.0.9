@@ -1,0 +1,4 @@
+framework module PGWHelper {
+  header "PGWHelper-Swift.h"
+  requires objc
+}

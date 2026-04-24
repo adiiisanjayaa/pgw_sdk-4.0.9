@@ -1,0 +1,180 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 5.10 (swiftlang-5.10.0.13 clang-1500.3.9.4)
+// swift-module-flags: -target arm64-apple-ios12.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-bare-slash-regex -module-name PGWHelper
+import Foundation
+import PGW
+import PassKit
+import Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_inheritsConvenienceInitializers @objc final public class ZaloPayPaymentResponseCode : PGWHelper.BasePaymentResponseCode {
+  @objc public static let PaymentSuccess: Swift.String
+  @objc public static let PaymentSuccessDescription: Swift.String
+  @objc public static let PaymentCancelled: Swift.String
+  @objc public static let PaymentCancelledDescription: Swift.String
+  @objc public static let PaymentFailed: Swift.String
+  @objc public static let PaymentFailedDescription: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class MacauPassPayResult : PGWHelper.BaseModel {
+  @objc final public var resultStatus: Swift.String!
+  @objc final public var result: Swift.String!
+  @objc final public var memo: Swift.String!
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentProviderRequest : PGWHelper.BaseModel {
+  @objc final public var uiViewController: UIKit.UIViewController?
+  @objc final public var paymentProvider: PGW.PaymentProvider?
+  @objc final public var transactionResultResponse: PGW.TransactionResultResponse?
+  @objc final public var fxRate: PGW.FXRate?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class ZaloPayResult : PGWHelper.BaseModel {
+  @objc final public var transactionId: Swift.String!
+  @objc final public var zpTransToken: Swift.String!
+  @objc final public var appTransId: Swift.String!
+  @objc final public var error: Swift.Int
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class ApplePayPaymentResultResponse : PGWHelper.BasePaymentResultResponse {
+  @objc final public var token: Swift.String
+  @objc final public var fxRateId: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers public class BasePaymentResponseCode : PGWHelper.BaseModel {
+  @objc public static let ValidationFailed: Swift.String
+  @objc public static let ValidationFailedDescription: Swift.String
+  @objc public static let InvalidPaymentResultResponseCallback: Swift.String
+  @objc public static let InvalidPaymentResultResponseCallbackDescription: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class MacauPassPaymentResultResponse : PGWHelper.BasePaymentResultResponse {
+  @objc final public var data: Swift.String
+  @objc final public var fallbackData: Swift.String
+  @objc final public var payResult: PGWHelper.MacauPassPayResult!
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers public class Constants : PGWHelper.BaseModel {
+  @objc public static let PAYMENT_PROVIDER_REQUEST: Swift.String
+  @objc public static let TRANSACTION_RESULT_RESPONSE: Swift.String
+  @objc public static let PAYMENT_PROVIDER: Swift.String
+  @objc public static let DATA: Swift.String
+  @objc public static let FALLBACK_DATA: Swift.String
+  @objc public static let PAYMENT_TOKEN: Swift.String
+  @objc public static let CHANNELS: Swift.String
+  @objc public static let COUNTRY_CODE: Swift.String
+  @objc public static let FX: Swift.String
+  @objc public static let AMOUNT: Swift.String
+  @objc public static let CURRENCY_CODE: Swift.String
+  @objc public static let ID: Swift.String
+  @objc public static let CAPABILITIES: Swift.String
+  @objc public static let ERROR: Swift.String
+  @objc public static let UI_VIEW_CONTROLLER: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+public typealias PaymentResultResponse<T> = (T) -> ()
+public typealias PaymentResultFailure = (Foundation.NSError) -> ()
+@_inheritsConvenienceInitializers @objc final public class DeepLinkPaymentResultResponse : PGWHelper.BasePaymentResultResponse {
+  @objc final public var paymentToken: Swift.String
+  @objc final public var data: Swift.String
+  @objc final public var fallbackData: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PGWSDKHelper : ObjectiveC.NSObject {
+  @objc public static var shared: PGWHelper.PGWSDKHelper {
+    @objc get
+  }
+  @objc(supportApplePayPaymentWithPaymentProviderRequest:response:failure:) final public func supportApplePayPayment(paymentProviderRequest request: PGWHelper.PaymentProviderRequest, _ response: @escaping PGWHelper.PaymentResultResponse<PGWHelper.ApplePayPaymentResultResponse>, _ failure: @escaping PGWHelper.PaymentResultFailure)
+  @objc(proceedApplePayPaymentWithPaymentProviderRequest:response:failure:) final public func proceedApplePayPayment(paymentProviderRequest request: PGWHelper.PaymentProviderRequest, _ response: @escaping PGWHelper.PaymentResultResponse<PGWHelper.ApplePayPaymentResultResponse>, _ failure: @escaping PGWHelper.PaymentResultFailure)
+  @objc(proceedDeepLinkPaymentWithPaymentProviderRequest:response:failure:) final public func proceedDeepLinkPayment(paymentProviderRequest request: PGWHelper.PaymentProviderRequest, _ response: @escaping PGWHelper.PaymentResultResponse<PGWHelper.DeepLinkPaymentResultResponse>, _ failure: @escaping PGWHelper.PaymentResultFailure)
+  @objc(proceedZaloPayPaymentWithPaymentProviderRequest:response:failure:) final public func proceedZaloPayPayment(paymentProviderRequest request: PGWHelper.PaymentProviderRequest, _ response: @escaping PGWHelper.PaymentResultResponse<PGWHelper.ZaloPayPaymentResultResponse>, _ failure: @escaping PGWHelper.PaymentResultFailure)
+  @objc(proceedZaloPayPaymentWithZaloPayAPIEnvironment:request:response:failure:) final public func proceedZaloPayPayment(zaloPayAPIEnvironment apiEnvironment: Swift.Int, _ request: PGWHelper.PaymentProviderRequest, _ response: @escaping PGWHelper.PaymentResultResponse<PGWHelper.ZaloPayPaymentResultResponse>, _ failure: @escaping PGWHelper.PaymentResultFailure)
+  @objc(universalPaymentResultObserverWithURL:) final public func universalPaymentResultObserver(url: Foundation.URL)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class ZaloPayPaymentResultResponse : PGWHelper.BasePaymentResultResponse {
+  @objc final public var data: Swift.String
+  @objc final public var fallbackData: Swift.String
+  @objc final public var result: PGWHelper.ZaloPayResult!
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class ApplePayPaymentResponseCode : PGWHelper.BasePaymentResponseCode {
+  @objc public static let TokenGeneratedSuccess: Swift.String
+  @objc public static let TokenGeneratedSuccessDescription: Swift.String
+  @objc public static let SupportedDevice: Swift.String
+  @objc public static let SupportedDeviceDescription: Swift.String
+  @objc public static let TokenGenerateFailed: Swift.String
+  @objc public static let TokenGenerateFailedDescription: Swift.String
+  @objc public static let PaymentCancelled: Swift.String
+  @objc public static let PaymentCancelledDescription: Swift.String
+  @objc public static let UnsupportedDevice: Swift.String
+  @objc public static let UnsupportedDeviceDescription: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class BasePaymentResultResponse : PGWHelper.BaseModel {
+  @objc public var responseCode: Swift.String
+  @objc public var responseDescription: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers public class BaseModel : ObjectiveC.NSObject {
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentProviderBuilder : PGWHelper.BaseModel {
+  @objc final public func uiViewController(_ uiViewController: UIKit.UIViewController) -> PGWHelper.PaymentProviderBuilder
+  @objc final public func paymentProvider(_ paymentProvider: PGW.PaymentProvider) -> PGWHelper.PaymentProviderBuilder
+  @objc final public func transactionResultResponse(_ transactionResultResponse: PGW.TransactionResultResponse) -> PGWHelper.PaymentProviderBuilder
+  @objc final public func fxRate(_ fxRate: PGW.FXRate) -> PGWHelper.PaymentProviderBuilder
+  @objc final public func build() -> PGWHelper.PaymentProviderRequest
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class MacauPassPaymentResponseCode : PGWHelper.BasePaymentResponseCode {
+  @objc public static let PaymentSuccess: Swift.String
+  @objc public static let PaymentSuccessDescription: Swift.String
+  @objc public static let PaymentPartialTransactionStatusInquiry: Swift.String
+  @objc public static let PaymentPartialTransactionStatusInquiryDescription: Swift.String
+  @objc public static let PaymentInProcessTransactionStatusInquiry: Swift.String
+  @objc public static let PaymentInProcessTransactionStatusInquiryDescription: Swift.String
+  @objc public static let PaymentCancelled: Swift.String
+  @objc public static let PaymentCancelledDescription: Swift.String
+  @objc public static let PaymentFailed: Swift.String
+  @objc public static let PaymentFailedDescription: Swift.String
+  @objc public static let UnsupportedPayChannel: Swift.String
+  @objc public static let UnsupportedPayChannelDescription: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class DeepLinkPaymentResponseCode : PGWHelper.BasePaymentResponseCode {
+  @objc public static let PaymentTransactionStatusInquiry: Swift.String
+  @objc public static let PaymentTransactionStatusInquiryDescription: Swift.String
+  @objc public static let PaymentTokenNotFound: Swift.String
+  @objc public static let PaymentTokenNotFoundDescription: Swift.String
+  @objc public static let PaymentCancelled: Swift.String
+  @objc public static let PaymentCancelledDescription: Swift.String
+  @objc public static let OpenAppWithDataSuccess: Swift.String
+  @objc public static let OpenAppWithDataSuccessDescription: Swift.String
+  @objc public static let OpenAppWithFallbackDataSuccess: Swift.String
+  @objc public static let OpenAppWithFallbackDataSuccessDescription: Swift.String
+  @objc public static let RetryOpenAppWithFallbackData: Swift.String
+  @objc public static let RetryOpenAppWithFallbackDataDescription: Swift.String
+  @objc public static let OpenAppWithDataAndFallbackFailed: Swift.String
+  @objc public static let OpenAppWithDataAndFallbackFailedDescription: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}

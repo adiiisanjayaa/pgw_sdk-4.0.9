@@ -1,0 +1,2342 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.0.2 effective-5.10 (swiftlang-6.0.2.1.2 clang-1600.0.26.4)
+// swift-module-flags: -target arm64-apple-ios12.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-bare-slash-regex -module-name PGW
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface
+import Foundation
+import Swift
+import SystemConfiguration
+import UIKit
+import WebKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class TransactionAdditionalInfo : PGW.BaseTransactionInfo {
+  @objc @PGW.SerialName final public var dateTime: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var agentCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var channelCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var data: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var interestType: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var interestRate: Swift.Double {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var monthlyAmount: Swift.Double {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var installmentPeriod: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var remainderChargeAmount: Swift.Double {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var remainderChargeMode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var installmentPlanAdditionalInfo: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var loyaltyPoints: [PGW.LoyaltyPoint] {
+    @objc get
+  }
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc public class BaseTransactionInfo : PGW.BaseModel {
+  @objc @PGW.SerialName public var amount: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var currencyCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var invoiceNo: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var productDescription: Swift.String {
+    @objc get
+  }
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class BasePaymentChannel : PGW.BaseModel {
+  @objc @PGW.SerialName public var sequenceNo: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName public var name: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var code: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var iconUrl: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var logoUrl: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var `default`: Swift.Bool {
+    @objc get
+  }
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class InstallmentPlan : PGW.BaseModel {
+  @objc @PGW.SerialName final public var sequenceNo: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var period: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var interestType: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var interestRate: Swift.Double {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var monthlyAmount: Swift.Double {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var monthlyInterest: Swift.Double {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var currencyCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var label: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var terms: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var payLaterPeriod: Swift.Int {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class UserPreference : PGW.BaseModel {
+  @objc @PGW.SerialName final public var name: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var email: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var mobileNo: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var mobileNoPrefix: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var locale: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var currencyCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var countryCode: Swift.String {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class PaymentCode : PGW.BaseModel {
+  @objc @PGW.SerialName final public var channelCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var agentCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var agentChannelCode: Swift.String {
+    @objc get
+  }
+  @objc public init(channelCode: Swift.String)
+  @objc(initWithChannelCode:agentCode:agentChannelCode:) public init(channelCode: Swift.String, _ agentCode: Swift.String, _ agentChannelCode: Swift.String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class PaymentChannelCategory : PGW.BasePaymentChannel {
+  @objc @PGW.SerialName final public var groups: [PGW.PaymentChannelGroup] {
+    @objc get
+  }
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class ConfigurationInfo : PGW.BaseModel {
+  @objc @PGW.SerialName final public var payment: PGW.PaymentConfiguration {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var notification: PGW.PaymentNotification {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentInput : PGW.BaseModel {
+  @objc @PGW.SerialName final public var name: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var email: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var mobileNo: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var cardNo: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var expiryDate: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var securityCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var pin: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var token: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var accountNo: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var billingAddress1: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var billingAddress2: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var billingAddress3: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var billingCity: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var billingState: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var billingPostalCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var billingCountryCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var shippingAddress1: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var shippingAddress2: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var shippingAddress3: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var shippingCity: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var shippingState: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var shippingPostalCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var shippingCountryCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var customerNote: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var issuedDate: Swift.String {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc public class BaseRequest : PGW.BaseModel {
+  @objc @PGW.SerialName public var clientId: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName public var locale: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class UserPreferenceResponse : PGW.BaseResponse {
+  @objc @PGW.SerialName final public var paymentToken: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var info: PGW.UserPreferenceInfo {
+    @objc get
+  }
+  @objc public static func parse(_ model: PGW.UserPreferenceResponse?) -> Swift.String
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class TransactionResultRequest : PGW.BaseRequest {
+  @objc @PGW.SerialName final public var payment: PGW.PaymentRequest? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc final public var paymentUI: PGW.PaymentUIRequest?
+  @objc public init(paymentToken: Swift.String)
+  @objc public static func parse(_ json: Swift.String?) -> PGW.TransactionResultRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class ExchangeRateResponse : PGW.BaseResponse {
+  @objc @PGW.SerialName final public var paymentToken: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var providerCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var expire: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var fxRates: [PGW.FXRate] {
+    @objc get
+  }
+  @objc public static func parse(_ model: PGW.ExchangeRateResponse?) -> Swift.String
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class TransactionStatusResponse : PGW.BaseResponse {
+  @objc @PGW.SerialName final public var channelCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var invoiceNo: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var additionalInfo: PGW.TransactionStatusAdditionalInfo {
+    @objc get
+  }
+  @objc public static func parse(_ model: PGW.TransactionStatusResponse?) -> Swift.String
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class LoyaltyPointInfoResponse : PGW.BaseResponse {
+  @objc @PGW.SerialName final public var paymentToken: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var providerId: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var providerName: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var providerType: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var referenceId: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var terms: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var rewards: [PGW.LoyaltyPointReward] {
+    @objc get
+  }
+  @objc public static func parse(_ model: PGW.LoyaltyPointInfoResponse?) -> Swift.String
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class UserAddress : PGW.BaseModel {
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class TransactionResultResponse : PGW.BaseTransactionResultResponse {
+  @objc @PGW.SerialName final public var paymentToken: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var additionalInfo: PGW.TransactionResultAdditionalInfo {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var displayTemplate: Swift.String {
+    @objc get
+  }
+  @objc public static func parse(_ model: PGW.TransactionResultResponse?) -> Swift.String
+  @objc public static func deserialize(_ json: Swift.String) -> PGW.TransactionResultResponse
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc public class BaseResponse : PGW.BaseModel {
+  @objc @PGW.SerialName public var responseCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var responseDescription: Swift.String {
+    @objc get
+  }
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class UserShippingAddress : PGW.BaseUserAddress {
+  @objc required dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class CommonValidation : PGW.BaseModel {
+  @objc @PGW.SerialName final public var cardNo: PGW.CardNoValidation {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var cardTypes: [PGW.CardTypeValidation] {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class PaymentOptionDetailRequest : PGW.BaseRequest {
+  @objc @PGW.SerialName final public var paymentToken: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var categoryCode: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var groupCode: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var channelCode: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var agentCode: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var filter: PGW.InfoFilter {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc public init(paymentToken: Swift.String)
+  @objc public static func parse(_ json: Swift.String?) -> PGW.PaymentOptionDetailRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class PaymentOptionResponse : PGW.BaseResponse {
+  @objc @PGW.SerialName final public var paymentToken: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var merchantInfo: PGW.MerchantInfo {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var userInfo: PGW.UserInfo {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var channels: [PGW.PaymentChannelCategory] {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var transactionInfo: PGW.TransactionInfo {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var configurationInfo: PGW.ConfigurationInfo {
+    @objc get
+  }
+  @objc public static func parse(_ model: PGW.PaymentOptionResponse?) -> Swift.String
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class PaymentOptionRequest : PGW.BaseRequest {
+  @objc @PGW.SerialName final public var paymentToken: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc public init(paymentToken: Swift.String)
+  @objc public static func parse(_ json: Swift.String?) -> PGW.PaymentOptionRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class SystemInitializationResponse : PGW.BaseResponse {
+  @objc @PGW.SerialName final public var initialization: PGW.SystemInitialization {
+    @objc get
+  }
+  @objc public static func parse(_ model: PGW.SystemInitializationResponse?) -> Swift.String
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class UserPreferenceRequest : PGW.BaseRequest {
+  @objc public init(paymentToken: Swift.String)
+  @objc public static func parse(_ json: Swift.String?) -> PGW.UserPreferenceRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class CustomerTokenInfoResponse : PGW.BaseResponse {
+  @objc @PGW.SerialName final public var paymentToken: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var customerTokens: [PGW.CustomerTokenInfo] {
+    @objc get
+  }
+  @objc public static func parse(_ model: PGW.CustomerTokenInfoResponse?) -> Swift.String
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class ExchangeRateRequest : PGW.BaseRequest {
+  @objc @PGW.SerialName final public var bin: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc public init(paymentToken: Swift.String)
+  @objc public static func parse(_ json: Swift.String?) -> PGW.ExchangeRateRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class PaymentNotificationResponse : PGW.BaseResponse {
+  @objc public static func parse(_ model: PGW.PaymentNotificationResponse?) -> Swift.String
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class BaseUserAddress : PGW.BaseModel {
+  @objc @PGW.SerialName public var address1: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName public var address2: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName public var address3: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName public var city: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName public var state: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName public var postalCode: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName public var countryCode: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class PaymentOptionDetailResponse : PGW.BaseResponse {
+  @objc @PGW.SerialName final public var name: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var categoryCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var groupCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var iconUrl: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var validation: PGW.CommonValidation {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var channels: [PGW.PaymentChannel] {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var totalChannel: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var configurationInfo: PGW.ConfigurationInfo {
+    @objc get
+  }
+  @objc public static func parse(_ model: PGW.PaymentOptionDetailResponse?) -> Swift.String
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentConfiguration : PGW.BaseModel {
+  @objc @PGW.SerialName final public var immediatePayment: Swift.Bool {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var tokenize: Swift.Bool {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var tokenizeOnly: Swift.Bool {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var customerTokenOnly: Swift.Bool {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var exchangeRate: PGW.ExchangeRate {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class QRPaymentBuilder : PGW.BasePaymentBuilder {
+  @objc override public init(paymentCode: PGW.PaymentCode)
+  @objc public init(channelCode: Swift.String)
+  @objc final public func type(_ type: Swift.String) -> PGW.QRPaymentBuilder
+  @objc final public func fxRateId(_ fxRateId: Swift.String) -> PGW.QRPaymentBuilder
+  @objc final public func name(_ name: Swift.String) -> PGW.QRPaymentBuilder
+  @objc final public func email(_ email: Swift.String) -> PGW.QRPaymentBuilder
+  @objc final public func mobileNo(_ mobileNo: Swift.String) -> PGW.QRPaymentBuilder
+  @objc final public func paymentExpiry(_ paymentExpiry: Swift.String) -> PGW.QRPaymentBuilder
+  @objc final public func userAddress(_ userAddress: PGW.UserAddress) -> PGW.QRPaymentBuilder
+  @objc final public func customerNote(_ customerNote: Swift.String) -> PGW.QRPaymentBuilder
+  @objc final public func build() -> PGW.PaymentRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentProvider : PGW.BaseModel {
+  @objc @PGW.SerialName final public var id: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var channels: [Swift.String] {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var merchantInfo: PGW.MerchantInfo {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var transactionInfo: PGW.TransactionInfo {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var terms: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var termsConsent: Swift.Bool {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var capabilities: [Swift.String] {
+    @objc get
+  }
+  @objc public static func parse(_ json: Swift.String?) -> PGW.PaymentProvider
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class PaymentNotificationRequest : PGW.BaseRequest {
+  @objc @PGW.SerialName final public var platform: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var recipientId: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var recipientName: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc public init(paymentToken: Swift.String)
+  @objc public static func parse(_ json: Swift.String?) -> PGW.PaymentNotificationRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class TransactionStatusRequest : PGW.BaseRequest {
+  @objc @PGW.SerialName final public var additionalInfo: Swift.Bool {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc public init(paymentToken: Swift.String)
+  @objc public static func parse(_ json: Swift.String?) -> PGW.TransactionStatusRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class AmountValidation : PGW.BaseModel {
+  @objc @PGW.SerialName final public var min: Swift.Double {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var max: Swift.Double {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class LoyaltyPointPaymentBuilder : PGW.BaseCardPaymentBuilder {
+  @objc override public init(paymentCode: PGW.PaymentCode)
+  @objc(initWithChannelCode:agentCode:agentChannelCode:) public init(channelCode: Swift.String, _ agentCode: Swift.String, _ agentChannelCode: Swift.String)
+  @objc final public func cardNo(_ cardNo: Swift.String) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func expiryMonth(_ month: Swift.Int) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func expiryYear(_ year: Swift.Int) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func securityCode(_ securityCode: Swift.String) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func pin(_ pin: Swift.String) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func bank(_ bank: Swift.String) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func country(_ country: Swift.String) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func tokenize(_ tokenize: Swift.Bool) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func installmentInterestType(_ installmentInterestType: Swift.String) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func installmentPeriod(_ installmentPeriod: Swift.Int) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func token(_ token: Swift.String) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func fxRateId(_ fxRateId: Swift.String) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func name(_ name: Swift.String) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func email(_ email: Swift.String) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func mobileNo(_ mobileNo: Swift.String) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func paymentExpiry(_ paymentExpiry: Swift.String) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func userAddress(_ userAddress: PGW.UserAddress) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func customerNote(_ customerNote: Swift.String) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func installmentPayLaterPeriod(_ installmentPayLaterPeriod: Swift.Int) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func loyaltyPoints(_ loyaltyPoints: [PGW.LoyaltyPoint]) -> PGW.LoyaltyPointPaymentBuilder
+  @objc final public func build() -> PGW.PaymentRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class SystemInitializationRequest : PGW.BaseRequest {
+  @objc required dynamic public init()
+  @objc public static func parse(_ json: Swift.String?) -> PGW.SystemInitializationRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class CustomerTokenInfoRequest : PGW.BaseRequest {
+  @objc public init(paymentToken: Swift.String)
+  @objc public static func parse(_ json: Swift.String?) -> PGW.CustomerTokenInfoRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class TransactionResultAdditionalInfo : PGW.BaseModel {
+  @objc @PGW.SerialName final public var qrData: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var barcodeData: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var referenceNo: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var paymentExpiry: Swift.String {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc final public class PGWSDKParams : PGW.BaseModel {
+  @objc final public var log: Swift.Bool
+  @objc public init(apiEnvironment: PGW.APIEnvironment)
+  @objc final public var apiEnvironment: PGW.APIEnvironment {
+    @objc get
+  }
+  @objc final public var clientId: Swift.String! {
+    @objc get
+    @objc set(newValue)
+  }
+  @objc final public var locale: Swift.String! {
+    @objc get
+    @objc set(newValue)
+  }
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class TransactionStatusAdditionalInfo : PGW.BaseModel {
+  @objc @PGW.SerialName final public var merchantInfo: PGW.MerchantAdditionalInfo {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var transactionInfo: PGW.TransactionAdditionalInfo {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var resultInfo: PGW.PaymentResultAdditionalInfo {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class BaseAlternativePaymentMethodBuilder : PGW.BasePaymentBuilder {
+  @objc override public init(paymentCode: PGW.PaymentCode)
+  @objc(initWithChannelCode:agentCode:agentChannelCode:) public init(channelCode: Swift.String, _ agentCode: Swift.String, _ agentChannelCode: Swift.String)
+  @objc public func build() -> PGW.PaymentRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class SelfServiceMachineBuilder : PGW.BaseAlternativePaymentMethodBuilder {
+  @objc override public init(paymentCode: PGW.PaymentCode)
+  @objc(initWithChannelCode:agentCode:agentChannelCode:) override public init(channelCode: Swift.String, _ agentCode: Swift.String, _ agentChannelCode: Swift.String)
+  @objc final public func fxRateId(_ fxRateId: Swift.String) -> PGW.SelfServiceMachineBuilder
+  @objc final public func name(_ name: Swift.String) -> PGW.SelfServiceMachineBuilder
+  @objc final public func email(_ email: Swift.String) -> PGW.SelfServiceMachineBuilder
+  @objc final public func mobileNo(_ mobileNo: Swift.String) -> PGW.SelfServiceMachineBuilder
+  @objc final public func paymentExpiry(_ paymentExpiry: Swift.String) -> PGW.SelfServiceMachineBuilder
+  @objc final public func userAddress(_ userAddress: PGW.UserAddress) -> PGW.SelfServiceMachineBuilder
+  @objc final public func customerNote(_ customerNote: Swift.String) -> PGW.SelfServiceMachineBuilder
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class MerchantInfo : PGW.BaseMerchantInfo {
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class SystemLocale : PGW.BaseModel {
+  @objc @PGW.SerialName final public var code: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var name: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var iconUrl: Swift.String {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class BaseExchangeRate : PGW.BaseModel {
+  @objc @PGW.SerialName public var active: Swift.Bool {
+    @objc get
+  }
+  @objc @PGW.SerialName public var terms: Swift.String {
+    @objc get
+  }
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class BaseMerchantInfo : PGW.BaseModel {
+  @objc @PGW.SerialName public var id: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var name: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var address: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var email: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var logoUrl: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var bannerUrl: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var countryCode: Swift.String {
+    @objc get
+  }
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class DynamicCurrencyConversion : PGW.BaseExchangeRate {
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class RecurringInfo : PGW.BaseModel {
+  @objc @PGW.SerialName final public var amount: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var interval: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var count: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var chargeNextDate: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var chargeOnDate: Swift.String {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PayAtCounterBuilder : PGW.BaseAlternativePaymentMethodBuilder {
+  @objc override public init(paymentCode: PGW.PaymentCode)
+  @objc(initWithChannelCode:agentCode:agentChannelCode:) override public init(channelCode: Swift.String, _ agentCode: Swift.String, _ agentChannelCode: Swift.String)
+  @objc final public func fxRateId(_ fxRateId: Swift.String) -> PGW.PayAtCounterBuilder
+  @objc final public func name(_ name: Swift.String) -> PGW.PayAtCounterBuilder
+  @objc final public func email(_ email: Swift.String) -> PGW.PayAtCounterBuilder
+  @objc final public func mobileNo(_ mobileNo: Swift.String) -> PGW.PayAtCounterBuilder
+  @objc final public func paymentExpiry(_ paymentExpiry: Swift.String) -> PGW.PayAtCounterBuilder
+  @objc final public func userAddress(_ userAddress: PGW.UserAddress) -> PGW.PayAtCounterBuilder
+  @objc final public func customerNote(_ customerNote: Swift.String) -> PGW.PayAtCounterBuilder
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentResultAdditionalInfo : PGW.BaseModel {
+  @objc @PGW.SerialName final public var responseCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var responseDescription: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var redirectImmediately: Swift.Bool {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var autoRedirect: Swift.Bool {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var autoRedirectTimer: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var frontendReturnUrl: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var frontendReturnData: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var frontendRedirectMethod: Swift.String {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentValidation : PGW.BaseModel {
+  @objc @PGW.SerialName final public var name: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var email: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var mobileNo: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var cardNo: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var expiryDate: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var securityCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var pin: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var token: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var accountNo: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var billingAddress1: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var billingAddress2: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var billingAddress3: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var billingCity: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var billingState: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var billingPostalCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var billingCountryCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var shippingAddress1: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var shippingAddress2: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var shippingAddress3: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var shippingCity: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var shippingState: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var shippingPostalCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var shippingCountryCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var additional: PGW.PaymentValidationAdditional {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var customerNote: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var issuedDate: Swift.String {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc final public class PaymentUIRequest : PGW.BaseModel {
+  @objc final public var uiViewController: UIKit.UIViewController? {
+    get
+  }
+  @objc public init(uiViewController: UIKit.UIViewController?)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentChannel : PGW.BaseModel {
+  @objc @PGW.SerialName final public var sequenceNo: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var name: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var currencyCodes: [Swift.String] {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var iconUrl: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var logoUrl: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var down: Swift.Bool {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var context: PGW.PaymentContext {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class ExchangeRate : PGW.BaseModel {
+  @objc @PGW.SerialName final public var multipleCurrencyPricing: PGW.MultipleCurrencyPricing {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var dynamicCurrencyConversion: PGW.DynamicCurrencyConversion {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var alternativePaymentMethodMultipleCurrencyConversion: PGW.AlternativePaymentMethodMultipleCurrencyConversion {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class PaymentChannelGroup : PGW.BasePaymentChannel {
+  @objc deinit
+}
+@objc public enum SecurePayAPIEnvironment : Swift.Int {
+  case Production, Sandbox
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class CancelTransactionResponse : PGW.BaseTransactionResultResponse {
+  @objc public static func parse(_ model: PGW.CancelTransactionResponse?) -> Swift.String
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class LoyaltyPoint : PGW.BaseModel {
+  @objc @PGW.SerialName final public var providerId: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var accountNo: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var accountAuthData: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var redeemAmount: Swift.Double {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var rewards: [PGW.LoyaltyPointReward] {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var paymentScheme: Swift.String {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class OnlineDirectDebitBuilder : PGW.BaseAlternativePaymentMethodBuilder {
+  @objc override public init(paymentCode: PGW.PaymentCode)
+  @objc(initWithChannelCode:agentCode:agentChannelCode:) override public init(channelCode: Swift.String, _ agentCode: Swift.String, _ agentChannelCode: Swift.String)
+  @objc final public func tokenize(_ tokenize: Swift.Bool) -> PGW.OnlineDirectDebitBuilder
+  @objc final public func token(_ token: Swift.String) -> PGW.OnlineDirectDebitBuilder
+  @objc final public func fxRateId(_ fxRateId: Swift.String) -> PGW.OnlineDirectDebitBuilder
+  @objc final public func name(_ name: Swift.String) -> PGW.OnlineDirectDebitBuilder
+  @objc final public func email(_ email: Swift.String) -> PGW.OnlineDirectDebitBuilder
+  @objc final public func mobileNo(_ mobileNo: Swift.String) -> PGW.OnlineDirectDebitBuilder
+  @objc final public func paymentExpiry(_ paymentExpiry: Swift.String) -> PGW.OnlineDirectDebitBuilder
+  @objc final public func userAddress(_ userAddress: PGW.UserAddress) -> PGW.OnlineDirectDebitBuilder
+  @objc final public func customerNote(_ customerNote: Swift.String) -> PGW.OnlineDirectDebitBuilder
+  @objc override final public func build() -> PGW.PaymentRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentCustomData : PGW.BaseModel {
+  @objc @PGW.SerialName final public var sequenceNo: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var type: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var data: Swift.String {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class LoyaltyPointInfoRequest : PGW.BaseRequest {
+  @objc @PGW.SerialName final public var providerId: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var referenceId: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc final public var cardNo: Swift.String
+  @objc final public var expiryMonth: Swift.Int
+  @objc final public var expiryYear: Swift.Int
+  @objc public init(paymentToken: Swift.String)
+  @objc public static func parse(_ json: Swift.String?) -> PGW.LoyaltyPointInfoRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class CustomerTokenInfo : PGW.BaseModel {
+  @objc @PGW.SerialName final public var channelCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var token: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var accountNo: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var expiry: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var name: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var email: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var status: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var iconUrl: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var logoUrl: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var cardBrand: Swift.String {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentItemInfo : PGW.BaseModel {
+  @objc @PGW.SerialName final public var code: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var name: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var quantity: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var price: Swift.Double {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class DeepLinkPaymentBuilder : PGW.BaseAlternativePaymentMethodBuilder {
+  @objc override public init(paymentCode: PGW.PaymentCode)
+  @objc(initWithChannelCode:agentCode:agentChannelCode:) override public init(channelCode: Swift.String, _ agentCode: Swift.String, _ agentChannelCode: Swift.String)
+  @objc final public func fxRateId(_ fxRateId: Swift.String) -> PGW.DeepLinkPaymentBuilder
+  @objc final public func name(_ name: Swift.String) -> PGW.DeepLinkPaymentBuilder
+  @objc final public func email(_ email: Swift.String) -> PGW.DeepLinkPaymentBuilder
+  @objc final public func mobileNo(_ mobileNo: Swift.String) -> PGW.DeepLinkPaymentBuilder
+  @objc final public func paymentExpiry(_ paymentExpiry: Swift.String) -> PGW.DeepLinkPaymentBuilder
+  @objc final public func userAddress(_ userAddress: PGW.UserAddress) -> PGW.DeepLinkPaymentBuilder
+  @objc final public func customerNote(_ customerNote: Swift.String) -> PGW.DeepLinkPaymentBuilder
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class SystemInitialization : PGW.BaseModel {
+  @objc @PGW.SerialName final public var locales: [PGW.SystemLocale] {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentValidationAdditional : PGW.BaseModel {
+  @objc @PGW.SerialName final public var cardNo: PGW.CardNoValidation {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var amount: PGW.AmountValidation {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class MerchantAdditionalInfo : PGW.BaseMerchantInfo {
+  @objc deinit
+}
+public typealias APIResponse<T> = (T) -> ()
+public typealias APIFailure = (Foundation.NSError) -> ()
+@_inheritsConvenienceInitializers @objc final public class PaymentCustomDataCode : ObjectiveC.NSObject {
+  @objc public static let Text: Swift.String
+  @objc public static let ImageUrl: Swift.String
+  @objc public static let WebUrl: Swift.String
+  @objc public static let FileUrl: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers public class BaseModel : ObjectiveC.NSObject {
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentNotification : PGW.BaseModel {
+  @objc @PGW.SerialName final public var facebook: Swift.Bool {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var whatsApp: Swift.Bool {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var line: Swift.Bool {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class UserInfo : PGW.BaseModel {
+  @objc @PGW.SerialName final public var userAddress: PGW.UserAddress {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class UserPreferencePaymentChannel : PGW.BaseModel {
+  @objc @PGW.SerialName final public var sequenceNo: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var name: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var categoryCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var groupCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var channelCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var iconUrl: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var logoUrl: Swift.String {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class TransactionInfo : PGW.BaseTransactionInfo {
+  @objc @PGW.SerialName final public var recurring: PGW.RecurringInfo {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var paymentItemInfos: [PGW.PaymentItemInfo] {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var showFXRate: Swift.Bool {
+    @objc get
+  }
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class BuyNowPayLaterPaymentBuilder : PGW.BasePaymentBuilder {
+  @objc override public init(paymentCode: PGW.PaymentCode)
+  @objc public init(channelCode: Swift.String)
+  @objc final public func fxRateId(_ fxRateId: Swift.String) -> PGW.BuyNowPayLaterPaymentBuilder
+  @objc final public func name(_ name: Swift.String) -> PGW.BuyNowPayLaterPaymentBuilder
+  @objc final public func email(_ email: Swift.String) -> PGW.BuyNowPayLaterPaymentBuilder
+  @objc final public func mobileNo(_ mobileNo: Swift.String) -> PGW.BuyNowPayLaterPaymentBuilder
+  @objc final public func paymentExpiry(_ paymentExpiry: Swift.String) -> PGW.BuyNowPayLaterPaymentBuilder
+  @objc final public func userAddress(_ userAddress: PGW.UserAddress) -> PGW.BuyNowPayLaterPaymentBuilder
+  @objc final public func customerNote(_ customerNote: Swift.String) -> PGW.BuyNowPayLaterPaymentBuilder
+  @objc final public func installmentPayLaterPeriod(_ installmentPayLaterPeriod: Swift.Int) -> PGW.BuyNowPayLaterPaymentBuilder
+  @objc final public func build() -> PGW.PaymentRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class UserBillingAddress : PGW.BaseUserAddress {
+  @objc required dynamic public init()
+  @objc deinit
+}
+@objc final public class PaymentUIBuilder : PGW.BaseModel {
+  @objc public init(uiViewController: UIKit.UIViewController)
+  @objc final public func build() -> PGW.PaymentUIRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class MultipleCurrencyPricing : PGW.BaseExchangeRate {
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers final public class PaymentData : PGW.BaseModel {
+  @objc @PGW.SerialName final public var name: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var email: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var mobileNo: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var accountNo: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc final public var cardNo: Swift.String?
+  @objc final public var expiryMonth: Swift.Int
+  @objc final public var expiryYear: Swift.Int
+  @objc final public var securityCode: Swift.String?
+  @objc final public var pin: Swift.String?
+  @objc @PGW.SerialName final public var bank: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var country: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var tokenize: Swift.Bool {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var installmentInterestType: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var installmentPeriod: Swift.Int {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var token: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var qrType: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var fxRateId: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var billingAddress1: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var billingAddress2: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var billingAddress3: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var billingCity: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var billingState: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var billingPostalCode: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var billingCountryCode: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var shippingAddress1: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var shippingAddress2: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var shippingAddress3: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var shippingCity: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var shippingState: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var shippingPostalCode: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var shippingCountryCode: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var paymentExpiry: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var customerNote: Swift.String? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var installmentPayLaterPeriod: Swift.Int {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var loyaltyPoints: [PGW.LoyaltyPoint]? {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc final public var issuedMonth: Swift.Int
+  @objc final public var issuedYear: Swift.Int
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class UserAddressBuilder : PGW.BaseModel {
+  @objc final public func userBillingAddress(_ userBillingAddress: PGW.UserBillingAddress) -> PGW.UserAddressBuilder
+  @objc final public func userShippingAddress(_ userShippingAddress: PGW.UserShippingAddress) -> PGW.UserAddressBuilder
+  @objc final public func build() -> PGW.UserAddress
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class FXRate : PGW.BaseModel {
+  @objc @PGW.SerialName final public var sequenceNo: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var id: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var name: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var iconUrl: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var amount: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var fx: Swift.Double {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var currencyCode: Swift.String {
+    @objc get
+  }
+  @objc public static func parse(_ json: Swift.String?) -> PGW.FXRate
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class UtilHelper {
+  public static func verifyAppScheme(_ url: Foundation.URL?) -> Swift.Bool
+  public static func appScheme() -> Swift.String
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class CardTypeValidation : PGW.BaseModel {
+  @objc @PGW.SerialName final public var sequenceNo: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var name: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var prefixes: [Swift.String] {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var regex: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var iconUrl: Swift.String {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class LoyaltyPointReward : PGW.BaseModel {
+  @objc @PGW.SerialName final public var sequenceNo: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var id: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var name: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var label: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var type: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var point: Swift.Double {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var amount: Swift.Double {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var currencyCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var quantity: Swift.Double {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var price: Swift.Double {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var totalPoints: Swift.Double {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var totalAmount: Swift.Double {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var totalPrice: Swift.Double {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+public typealias PGWWebViewTransactionStatusInquiry = (_ paymentToken: Swift.String) -> ()
+@_inheritsConvenienceInitializers @objc final public class InfoFilter : PGW.BaseModel {
+  @objc @PGW.SerialName final public var token: Swift.String {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc final public class PGWWebViewNavigationDelegate : PGW.BaseModel {
+  @objc(initWithTransactionStatusCallback:) public init(_ transactionStatusCallback: @escaping PGW.PGWWebViewTransactionStatusInquiry)
+  @objc(navigationCallbackWithDidStartProvisionalNavigation:decidePolicyForNavigationAction:didFinishNavigation:) final public func navigationCallback(didStartProvisionalNavigation: @escaping PGW.PGWWebViewNavigationDidStartProvisionalNavigation, decidePolicyForNavigationAction: @escaping PGW.PGWWebViewNavigationDecidePolicyForNavigationAction, didFinishNavigation: @escaping PGW.PGWWebViewNavigationDidFinishNavigation)
+  @objc deinit
+}
+extension PGW.PGWWebViewNavigationDelegate : WebKit.WKNavigationDelegate {
+  @_Concurrency.MainActor @preconcurrency @objc final public func webView(_ webView: WebKit.WKWebView, didStartProvisionalNavigation navigation: WebKit.WKNavigation!)
+  @_Concurrency.MainActor @preconcurrency @objc final public func webView(_ webView: WebKit.WKWebView, decidePolicyFor navigationAction: WebKit.WKNavigationAction, decisionHandler: @escaping (WebKit.WKNavigationActionPolicy) -> Swift.Void)
+  @_Concurrency.MainActor @preconcurrency @objc final public func webView(_ webView: WebKit.WKWebView, didFinish navigation: WebKit.WKNavigation!)
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentChannelCode : ObjectiveC.NSObject {
+  @_inheritsConvenienceInitializers @objc(PaymentChannelCodeCategory) final public class Category : ObjectiveC.NSObject {
+    @objc public static let GlobalCardPayment: Swift.String
+    @objc public static let LocalCardPayment: Swift.String
+    @objc public static let LocalCardInstallmentPaymentPlan: Swift.String
+    @objc public static let DigitalPayment: Swift.String
+    @objc public static let QRPayment: Swift.String
+    @objc public static let WebPayment: Swift.String
+    @objc public static let SelfServiceMachine: Swift.String
+    @objc public static let PayAtCounter: Swift.String
+    @objc public static let InternetBanking: Swift.String
+    @objc public static let GlobalBuyNowPayLater: Swift.String
+    @objc public static let DeepLinkPayment: Swift.String
+    @objc public static let OnlineDirectDebit: Swift.String
+    @objc public static let DigitalCurrency: Swift.String
+    @objc override dynamic public init()
+    @objc deinit
+  }
+  @_inheritsConvenienceInitializers @objc(PaymentChannelCodeGroup) final public class Group : ObjectiveC.NSObject {
+    @objc public static let CreditCard: Swift.String
+    @objc public static let ProprietaryCard: Swift.String
+    @objc public static let GlobalInstallmentPaymentPlan: Swift.String
+    @objc public static let LocalInstallmentPaymentPlan: Swift.String
+    @objc public static let GlobalThirdPartyPayment: Swift.String
+    @objc public static let LocalThirdPartyPayment: Swift.String
+    @objc public static let EWalletPayment: Swift.String
+    @objc public static let MasterPass: Swift.String
+    @objc public static let QRCodePayment: Swift.String
+    @objc public static let CardSchemeQRPayment: Swift.String
+    @objc public static let ThaiQRPayment: Swift.String
+    @objc public static let SingaporeQRPayment: Swift.String
+    @objc public static let WebPayment: Swift.String
+    @objc public static let AutomatedTellerMachine: Swift.String
+    @objc public static let Kiosk: Swift.String
+    @objc public static let BankCounter: Swift.String
+    @objc public static let OverTheCounter: Swift.String
+    @objc public static let InternetBanking: Swift.String
+    @objc public static let BuyNowPayLater: Swift.String
+    @objc public static let CardWalletPayment: Swift.String
+    @objc public static let DeepLinkPayment: Swift.String
+    @objc public static let CardLoyaltyPointPayment: Swift.String
+    @objc public static let OnlineDirectDebit: Swift.String
+    @objc public static let CryptoCurrency: Swift.String
+    @objc override dynamic public init()
+    @objc deinit
+  }
+  @_inheritsConvenienceInitializers @objc(PaymentChannelCodeChannel) final public class Channel : ObjectiveC.NSObject {
+    @objc public static let LinePay: Swift.String
+    @objc public static let MoMoWallet: Swift.String
+    @objc public static let ShopeePay: Swift.String
+    @objc public static let MacauPassPay: Swift.String
+    @objc public static let MacauPassAlipay: Swift.String
+    @objc public static let MacauPassWeChatPay: Swift.String
+    @objc public static let OneTwoThree: Swift.String
+    @objc public static let CardLoyaltyPointPayment: Swift.String
+    @objc public static let ApplePay: Swift.String
+    @objc public static let ZaloPay: Swift.String
+    @objc public static let TripleAWallet: Swift.String
+    @objc override dynamic public init()
+    @objc deinit
+  }
+  @_inheritsConvenienceInitializers @objc(PaymentChannelCodeAgent) final public class Agent : ObjectiveC.NSObject {
+    @objc public static let SingaporeDBS: Swift.String
+    @objc override dynamic public init()
+    @objc deinit
+  }
+  @_inheritsConvenienceInitializers @objc(PaymentChannelCodeAgentChanel) final public class AgentChanel : ObjectiveC.NSObject {
+    @objc public static let WebPayment: Swift.String
+    @objc public static let AutomatedTellerMachine: Swift.String
+    @objc public static let Kiosk: Swift.String
+    @objc public static let BankCounter: Swift.String
+    @objc public static let OverTheCounter: Swift.String
+    @objc public static let InternetBanking: Swift.String
+    @objc public static let DeepLinkPayment: Swift.String
+    @objc public static let OnlineDirectDebit: Swift.String
+    @objc override dynamic public init()
+    @objc deinit
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class CancelTransactionRequest : PGW.BaseRequest {
+  @objc public init(paymentToken: Swift.String)
+  @objc public static func parse(_ json: Swift.String?) -> PGW.CancelTransactionRequest
+  @objc deinit
+}
+@objc public enum APIEnvironment : Swift.Int {
+  case Production, ProductionIndonesia, Sandbox
+  public func name() -> Swift.String
+  public static func value(_ apiEnvironment: Swift.String?) -> PGW.APIEnvironment
+  public func url() -> Swift.String
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentRequest : PGW.BaseModel {
+  @objc @PGW.SerialName final public var code: PGW.PaymentCode {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc @PGW.SerialName final public var data: PGW.PaymentData {
+    @objc get
+    @objc set
+    _modify
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentInputCode : ObjectiveC.NSObject {
+  @objc public static let Mandatory: Swift.String
+  @objc public static let Ignore: Swift.String
+  @objc public static let Optional: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class AlternativePaymentMethodMultipleCurrencyConversion : PGW.BaseExchangeRate {
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class APIResponseCode : ObjectiveC.NSObject {
+  @objc public static let APISuccess: Swift.String
+  @objc public static let TransactionAuthenticateRedirect: Swift.String
+  @objc public static let TransactionAuthenticateFullRedirect: Swift.String
+  @objc public static let TransactionExternalBrowser: Swift.String
+  @objc public static let TransactionPaymentSlip: Swift.String
+  @objc public static let TransactionExternalApplication: Swift.String
+  @objc public static let TransactionQRPayment: Swift.String
+  @objc public static let TransactionCompleted: Swift.String
+  @objc public static let TransactionInProgress: Swift.String
+  @objc public static let TransactionNotFound: Swift.String
+  @objc public static let TransactionInquiryFailed: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class UserPreferenceInfo : PGW.BaseModel {
+  @objc @PGW.SerialName final public var preference: PGW.UserPreference {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var channels: [PGW.UserPreferencePaymentChannel] {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentContext : PGW.BaseModel {
+  @objc @PGW.SerialName final public var code: PGW.PaymentCode {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var input: PGW.PaymentInput {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var validation: PGW.PaymentValidation {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var info: PGW.PaymentInfo {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc public class BaseTransactionResultResponse : PGW.BaseResponse {
+  @objc @PGW.SerialName public var channelCode: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var invoiceNo: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var type: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var data: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var fallbackData: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName public var expiryTimer: Swift.Int {
+    @objc get
+  }
+  @objc @PGW.SerialName public var expiryDescription: Swift.String {
+    @objc get
+  }
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @propertyWrapper final public class SerialName<Value> {
+  final public var wrappedValue: Value
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class InstallmentInterestTypeCode : ObjectiveC.NSObject {
+  @objc public static let Customer: Swift.String
+  @objc public static let Merchant: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class QRTypeCode : ObjectiveC.NSObject {
+  @objc public static let Raw: Swift.String
+  @objc public static let Base64: Swift.String
+  @objc public static let URL: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentNotificationPlatformCode : ObjectiveC.NSObject {
+  @objc public static let Facebook: Swift.String
+  @objc public static let WhatsApp: Swift.String
+  @objc public static let WeChat: Swift.String
+  @objc public static let Line: Swift.String
+  @objc public static let Email: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class SecurePayPayload : ObjectiveC.NSObject, Swift.Encodable {
+  @objc public var cardNo: Swift.String
+  @objc public var expiryMonth: Swift.Int
+  @objc public var expiryYear: Swift.Int
+  @objc public var issuedMonth: Swift.Int
+  @objc public var issuedYear: Swift.Int
+  @objc public var securityCode: Swift.String
+  @objc public var pin: Swift.String
+  @objc public var merchantId: Swift.String
+  @objc public var paymentToken: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  @objc public func maskedCardNo() -> Swift.String
+  @objc public func build() -> Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class Constants : ObjectiveC.NSObject {
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension PGW.Constants {
+  @objc public static let JSON_NAME_PAYMENT_TOKEN: Swift.String
+  @objc public static let JSON_NAME_NAME: Swift.String
+  @objc public static let JSON_NAME_CODE: Swift.String
+  @objc public static let JSON_NAME_ICON_URL: Swift.String
+  @objc public static let JSON_NAME_AMOUNT: Swift.String
+  @objc public static let JSON_NAME_CURRENCY_CODE: Swift.String
+  @objc public static let JSON_NAME_DESCRIPTION: Swift.String
+  @objc public static let JSON_NAME_MERCHANT_DETAILS: Swift.String
+  @objc public static let JSON_NAME_PAYMENT_CHANNELS: Swift.String
+  @objc public static let JSON_NAME_TRANSACTION_DETAILS: Swift.String
+  @objc public static let JSON_NAME_ID: Swift.String
+  @objc public static let JSON_NAME_ADDRESS: Swift.String
+  @objc public static let JSON_NAME_EMAIL: Swift.String
+  @objc public static let JSON_NAME_INSTALLMENT_PERIOD: Swift.String
+  @objc public static let JSON_NAME_MOBILE_NO: Swift.String
+  @objc public static let JSON_NAME_SECURITY_CODE: Swift.String
+  @objc public static let JSON_NAME_CARD_TYPES: Swift.String
+  @objc public static let JSON_NAME_RESP_CODE: Swift.String
+  @objc public static let JSON_NAME_RESP_DESC: Swift.String
+  @objc public static let JSON_NAME_TERMS: Swift.String
+  @objc public static let JSON_NAME_LOGO_URL: Swift.String
+  @objc public static let JSON_NAME_PROMO_URL: Swift.String
+  @objc public static let JSON_NAME_PLANS: Swift.String
+  @objc public static let JSON_NAME_INTEREST_TYPE: Swift.String
+  @objc public static let JSON_NAME_INTEREST_RATE: Swift.String
+  @objc public static let JSON_NAME_MONTHLY_AMOUNT: Swift.String
+  @objc public static let JSON_NAME_MONTHLY_INTEREST: Swift.String
+  @objc public static let JSON_NAME_LABEL: Swift.String
+  @objc public static let JSON_NAME_PREFIXES: Swift.String
+  @objc public static let JSON_NAME_CHANNELS: Swift.String
+  @objc public static let JSON_NAME_TYPE: Swift.String
+  @objc public static let JSON_NAME_AGENT_CODE: Swift.String
+  @objc public static let JSON_NAME_AGENT_CHANNEL_CODE: Swift.String
+  @objc public static let JSON_NAME_CHANNEL_CODE: Swift.String
+  @objc public static let JSON_NAME_PERIOD: Swift.String
+  @objc public static let JSON_NAME_SECURE_PAY_TOKEN: Swift.String
+  @objc public static let JSON_NAME_INVOICE_NO: Swift.String
+  @objc public static let JSON_NAME_CLIENT_ID: Swift.String
+  @objc public static let JSON_NAME_LOCALE: Swift.String
+  @objc public static let JSON_NAME_SEQUENCE_NO: Swift.String
+  @objc public static let JSON_NAME_DEFAULT: Swift.String
+  @objc public static let JSON_NAME_BANNER_URL: Swift.String
+  @objc public static let JSON_NAME_INTERVAL: Swift.String
+  @objc public static let JSON_NAME_COUNT: Swift.String
+  @objc public static let JSON_NAME_CHARGE_NEXT_DATE: Swift.String
+  @objc public static let JSON_NAME_CHARGE_ON_DATE: Swift.String
+  @objc public static let JSON_NAME_RECURRING: Swift.String
+  @objc public static let JSON_NAME_CHANNEL_CATEGORIES: Swift.String
+  @objc public static let JSON_NAME_GROUPS: Swift.String
+  @objc public static let JSON_NAME_PAYMENT: Swift.String
+  @objc public static let JSON_NAME_FX: Swift.String
+  @objc public static let JSON_NAME_MULTIPLE_CURRENCY_PRICING: Swift.String
+  @objc public static let JSON_NAME_DYNAMIC_CURRENCY_CONVERSION: Swift.String
+  @objc public static let JSON_NAME_ACTIVE: Swift.String
+  @objc public static let JSON_NAME_CONFIGURATION: Swift.String
+  @objc public static let JSON_NAME_CATEGORY_CODE: Swift.String
+  @objc public static let JSON_NAME_GROUP_CODE: Swift.String
+  @objc public static let JSON_NAME_TOKENIZE: Swift.String
+  @objc public static let JSON_NAME_TOKENIZE_ONLY: Swift.String
+  @objc public static let JSON_NAME_FACEBOOK: Swift.String
+  @objc public static let JSON_NAME_WHATSAPP: Swift.String
+  @objc public static let JSON_NAME_LINE: Swift.String
+  @objc public static let JSON_NAME_NOTIFICATION: Swift.String
+  @objc public static let JSON_NAME_EXPIRY_DATE: Swift.String
+  @objc public static let JSON_NAME_PIN: Swift.String
+  @objc public static let JSON_NAME_LUHN: Swift.String
+  @objc public static let JSON_NAME_CARD_NO: Swift.String
+  @objc public static let JSON_NAME_REGEX: Swift.String
+  @objc public static let JSON_NAME_VALIDATION: Swift.String
+  @objc public static let JSON_NAME_CURRENCY_CODES: Swift.String
+  @objc public static let JSON_NAME_TOTAL_PRICE: Swift.String
+  @objc public static let JSON_NAME_ACCOUNT_NO: Swift.String
+  @objc public static let JSON_NAME_TOKEN: Swift.String
+  @objc public static let JSON_NAME_DATA: Swift.String
+  @objc public static let JSON_NAME_STATUS: Swift.String
+  @objc public static let JSON_NAME_BIN: Swift.String
+  @objc public static let JSON_NAME_EXPIRE: Swift.String
+  @objc public static let JSON_NAME_FX_RATES: Swift.String
+  @objc public static let JSON_NAME_PREFERENCE: Swift.String
+  @objc public static let JSON_NAME_USER: Swift.String
+  @objc public static let JSON_NAME_INITIALIZATION: Swift.String
+  @objc public static let JSON_NAME_PAYMENT_PLATFORM: Swift.String
+  @objc public static let JSON_NAME_PAYMENT_RECIPIENT_ID: Swift.String
+  @objc public static let JSON_NAME_PAYMENT_RECIPIENT_NAME: Swift.String
+  @objc public static let JSON_NAME_ADDITIONAL_INFO: Swift.String
+  @objc public static let JSON_NAME_PAYMENT_RESULT_DETAILS: Swift.String
+  @objc public static let JSON_NAME_REDIRECT_IMMEDIATELY: Swift.String
+  @objc public static let JSON_NAME_AUTO_REDIRECT: Swift.String
+  @objc public static let JSON_NAME_AUTO_REDIRECT_TIMER: Swift.String
+  @objc public static let JSON_NAME_FRONTEND_RETURN_URL: Swift.String
+  @objc public static let JSON_NAME_FRONTEND_RETURN_DATA: Swift.String
+  @objc public static let JSON_NAME_RESPONSE_RETURN_URL: Swift.String
+  @objc public static let JSON_NAME_MOBILE_NO_PREFIX: Swift.String
+  @objc public static let JSON_NAME_ADDITIONAL: Swift.String
+  @objc public static let JSON_NAME_INPUT: Swift.String
+  @objc public static let JSON_NAME_INFO: Swift.String
+  @objc public static let JSON_NAME_TOTAL_CHANNEL: Swift.String
+  @objc public static let JSON_NAME_CARD_BANK: Swift.String
+  @objc public static let JSON_NAME_CARD_COUNTRY: Swift.String
+  @objc public static let JSON_NAME_INSTALLMENT_PLAN_PERIOD: Swift.String
+  @objc public static let JSON_NAME_QR_TYPE: Swift.String
+  @objc public static let JSON_NAME_FX_RATE_ID: Swift.String
+  @objc public static let JSON_NAME_IS_DOWN: Swift.String
+  @objc public static let JSON_NAME_IMMEDIATE_PAYMENT: Swift.String
+  @objc public static let JSON_NAME_MIN: Swift.String
+  @objc public static let JSON_NAME_MAX: Swift.String
+  @objc public static let JSON_NAME_FALLBACK_DATA: Swift.String
+  @objc public static let JSON_NAME_DATE_TIME: Swift.String
+  @objc public static let JSON_NAME_PROVIDER_CODE: Swift.String
+  @objc public static let JSON_NAME_COUNTRY_CODE: Swift.String
+  @objc public static let JSON_NAME_QUANTITY: Swift.String
+  @objc public static let JSON_NAME_PRICE: Swift.String
+  @objc public static let JSON_NAME_PAYMENT_ITEMS: Swift.String
+  @objc public static let JSON_NAME_USER_DETAILS: Swift.String
+  @objc public static let JSON_NAME_USER_BILLING_ADDRESS: Swift.String
+  @objc public static let JSON_NAME_ADDRESS_1: Swift.String
+  @objc public static let JSON_NAME_ADDRESS_2: Swift.String
+  @objc public static let JSON_NAME_ADDRESS_3: Swift.String
+  @objc public static let JSON_NAME_CITY: Swift.String
+  @objc public static let JSON_NAME_STATE: Swift.String
+  @objc public static let JSON_NAME_POSTAL_CODE: Swift.String
+  @objc public static let JSON_NAME_BILLING_ADDRESS_1: Swift.String
+  @objc public static let JSON_NAME_BILLING_ADDRESS_2: Swift.String
+  @objc public static let JSON_NAME_BILLING_ADDRESS_3: Swift.String
+  @objc public static let JSON_NAME_BILLING_CITY: Swift.String
+  @objc public static let JSON_NAME_BILLING_STATE: Swift.String
+  @objc public static let JSON_NAME_BILLING_POSTAL_CODE: Swift.String
+  @objc public static let JSON_NAME_BILLING_COUNTRY_CODE: Swift.String
+  @objc public static let JSON_NAME_CUSTOM_DATA: Swift.String
+  @objc public static let JSON_NAME_EXPIRY_TIMER: Swift.String
+  @objc public static let JSON_NAME_EXPIRY_DESCRIPTION: Swift.String
+  @objc public static let JSON_NAME_ALTERNATIVE_PAYMENT_METHOD_MULTIPLE_CURRENCY_CONVERSION: Swift.String
+  @objc public static let JSON_NAME_MONTHLY_PAYMENT: Swift.String
+  @objc public static let JSON_NAME_USER_SHIPPING_ADDRESS: Swift.String
+  @objc public static let JSON_NAME_SHIPPING_ADDRESS_1: Swift.String
+  @objc public static let JSON_NAME_SHIPPING_ADDRESS_2: Swift.String
+  @objc public static let JSON_NAME_SHIPPING_ADDRESS_3: Swift.String
+  @objc public static let JSON_NAME_SHIPPING_CITY: Swift.String
+  @objc public static let JSON_NAME_SHIPPING_STATE: Swift.String
+  @objc public static let JSON_NAME_SHIPPING_POSTAL_CODE: Swift.String
+  @objc public static let JSON_NAME_SHIPPING_COUNTRY_CODE: Swift.String
+  @objc public static let JSON_NAME_PAYMENT_EXPIRY: Swift.String
+  @objc public static let JSON_NAME_QR_DATA: Swift.String
+  @objc public static let JSON_NAME_BARCODE_DATA: Swift.String
+  @objc public static let JSON_NAME_REFERENCE_NO: Swift.String
+  @objc public static let JSON_NAME_EXTRAS: Swift.String
+  @objc public static let JSON_NAME_PROVIDER: Swift.String
+  @objc public static let JSON_NAME_CUSTOMER_NOTE: Swift.String
+  @objc public static let JSON_NAME_SHOW_FX_RATE: Swift.String
+  @objc public static let JSON_NAME_REMAINDER_CHARGE_AMOUNT: Swift.String
+  @objc public static let JSON_NAME_REMAINDER_CHARGE_MODE: Swift.String
+  @objc public static let JSON_NAME_INSTALLMENT_PLAN_ADDITIONAL_INFO: Swift.String
+  @objc public static let JSON_NAME_PAY_LATER_PERIOD: Swift.String
+  @objc public static let JSON_NAME_PROVIDER_ID: Swift.String
+  @objc public static let JSON_NAME_ACCOUNT_AUTH_DATA: Swift.String
+  @objc public static let JSON_NAME_REDEEM_AMOUNT: Swift.String
+  @objc public static let JSON_NAME_REWARDS: Swift.String
+  @objc public static let JSON_NAME_TERMS_CONSENT: Swift.String
+  @objc public static let JSON_NAME_REFERENCE_ID: Swift.String
+  @objc public static let JSON_NAME_PROVIDER_NAME: Swift.String
+  @objc public static let JSON_NAME_PROVIDER_TYPE: Swift.String
+  @objc public static let JSON_NAME_LOYALTY_POINTS: Swift.String
+  @objc public static let JSON_NAME_POINT: Swift.String
+  @objc public static let JSON_NAME_TOTAL_POINTS: Swift.String
+  @objc public static let JSON_NAME_TOTAL_AMOUNT: Swift.String
+  @objc public static let JSON_NAME_PAYMENT_SCHEME: Swift.String
+  @objc public static let JSON_NAME_EXPIRY: Swift.String
+  @objc public static let JSON_NAME_CUSTOMER_TOKEN: Swift.String
+  @objc public static let JSON_NAME_ACCOUNT_TOKENIZATION: Swift.String
+  @objc public static let JSON_NAME_CARD_BRAND: Swift.String
+  @objc public static let JSON_NAME_CUSTOMER_TOKEN_ONLY: Swift.String
+  @objc public static let JSON_NAME_LEARN_MORE_URL: Swift.String
+  @objc public static let JSON_NAME_DISPLAY_TEMPLATE: Swift.String
+  @objc public static let JSON_NAME_FRONTEND_REDIRECT_METHOD: Swift.String
+  @objc public static let JSON_NAME_FILTER: Swift.String
+  @objc public static let JSON_NAME_ISSUED_DATE: Swift.String
+  @objc public static let JSON_NAME_RESPONSE_CODE: Swift.String
+  @objc public static let JSON_NAME_RESPONSE_DESCRIPTION: Swift.String
+  @objc public static let JSON_NAME_UI: Swift.String
+  @objc public static let JSON_NAME_LOG: Swift.String
+  @objc public static let JSON_NAME_API_ENVIRONMENT: Swift.String
+  @objc public static let JSON_NAME_API_ENVIRONMENT_URL: Swift.String
+  @objc public static let JSON_NAME_CLIENT_ID_IDENTICAL: Swift.String
+  @objc public static let JSON_NAME_PAYMENT_RECIPIENT_ID_IDENTICAL: Swift.String
+  @objc public static let JSON_NAME_REFERENCE_ID_IDENTICAL: Swift.String
+  @objc public static let JSON_NAME_PROVIDER_ID_IDENTICAL: Swift.String
+  @objc public static let JSON_NAME_EXPIRY_MONTH: Swift.String
+  @objc public static let JSON_NAME_EXPIRY_YEAR: Swift.String
+  @objc public static let JSON_NAME_BANK: Swift.String
+  @objc public static let JSON_NAME_COUNTRY: Swift.String
+  @objc public static let JSON_NAME_INSTALLMENT_INTEREST_TYPE: Swift.String
+  @objc public static let JSON_NAME_INSTALLMENT_PAY_LATER_PERIOD: Swift.String
+  @objc public static let JSON_NAME_FX_RATE_ID_IDENTICAL: Swift.String
+  @objc public static let JSON_NAME_ISSUED_MONTH: Swift.String
+  @objc public static let JSON_NAME_ISSUED_YEAR: Swift.String
+  @objc public static let JSON_NAME_MERCHANT_INFO: Swift.String
+  @objc public static let JSON_NAME_TRANSACTION_INFO: Swift.String
+  @objc public static let JSON_NAME_PRODUCT_DESCRIPTION: Swift.String
+  @objc public static let JSON_NAME_CAPABILITIES: Swift.String
+  @objc public static let JSON_NAME_AUTO_REDIRECTION_TIMER: Swift.String
+  @objc public static let JSON_NAME_USER_INFO: Swift.String
+  @objc public static let JSON_NAME_RESULT_INFO: Swift.String
+  @objc public static let JSON_NAME_CONFIGURATION_INFO: Swift.String
+  @objc public static let JSON_NAME_INSTALLMENT_PLAN_ADDITIONAL_INFO_IDENTICAL: Swift.String
+  @objc public static let JSON_NAME_USER_ADDRESS: Swift.String
+  @objc public static let JSON_NAME_USER_BILLING_ADDRESS_IDENTICAL: Swift.String
+  @objc public static let JSON_NAME_USER_SHIPPING_ADDRESS_IDENTICAL: Swift.String
+  @objc public static let JSON_NAME_PAYMENT_ITEM_INFOS: Swift.String
+  @objc public static let JSON_NAME_SHOW_FX_RATE_IDENTICAL: Swift.String
+  @objc public static let JSON_NAME_EXCHANGE_RATE: Swift.String
+  @objc public static let JSON_NAME_MULTIPLE_CURRENCY_PRICING_IDENTICAL: Swift.String
+  @objc public static let JSON_NAME_DYNAMIC_CURRENCY_CONVERSION_IDENTICAL: Swift.String
+  @objc public static let JSON_NAME_ALTERNATIVE_PAYMENT_METHOD_MULTIPLE_CURRENCY_CONVERSION_IDENTICAL: Swift.String
+  @objc public static let JSON_NAME_LOCALES: Swift.String
+  @objc public static let JSON_NAME_CUSTOMER_TOKENS: Swift.String
+  @objc public static let JSON_NAME_DOWN: Swift.String
+  @objc public static let JSON_NAME_CONTEXT: Swift.String
+  @objc public static let JSON_NAME_INSTALLMENT_PLANS: Swift.String
+  @objc public static let JSON_NAME_PAYMENT_CUSTOM_DATAS: Swift.String
+  @objc public static let JSON_NAME_PAYMENT_PROVIDER: Swift.String
+}
+@_inheritsConvenienceInitializers @objc final public class WebPaymentBuilder : PGW.BaseAlternativePaymentMethodBuilder {
+  @objc override public init(paymentCode: PGW.PaymentCode)
+  @objc(initWithChannelCode:agentCode:agentChannelCode:) override public init(channelCode: Swift.String, _ agentCode: Swift.String, _ agentChannelCode: Swift.String)
+  @objc final public func fxRateId(_ fxRateId: Swift.String) -> PGW.WebPaymentBuilder
+  @objc final public func name(_ name: Swift.String) -> PGW.WebPaymentBuilder
+  @objc final public func email(_ email: Swift.String) -> PGW.WebPaymentBuilder
+  @objc final public func mobileNo(_ mobileNo: Swift.String) -> PGW.WebPaymentBuilder
+  @objc final public func paymentExpiry(_ paymentExpiry: Swift.String) -> PGW.WebPaymentBuilder
+  @objc final public func userAddress(_ userAddress: PGW.UserAddress) -> PGW.WebPaymentBuilder
+  @objc final public func customerNote(_ customerNote: Swift.String) -> PGW.WebPaymentBuilder
+  @objc final public func cardNo(_ cardNo: Swift.String) -> PGW.WebPaymentBuilder
+  @objc final public func expiryMonth(_ month: Swift.Int) -> PGW.WebPaymentBuilder
+  @objc final public func expiryYear(_ year: Swift.Int) -> PGW.WebPaymentBuilder
+  @objc final public func issuedMonth(_ month: Swift.Int) -> PGW.WebPaymentBuilder
+  @objc final public func issuedYear(_ year: Swift.Int) -> PGW.WebPaymentBuilder
+  @objc final public func securityCode(_ securityCode: Swift.String) -> PGW.WebPaymentBuilder
+  @objc final public func bank(_ bank: Swift.String) -> PGW.WebPaymentBuilder
+  @objc final public func country(_ country: Swift.String) -> PGW.WebPaymentBuilder
+  @objc final public func tokenize(_ tokenize: Swift.Bool) -> PGW.WebPaymentBuilder
+  @objc override final public func build() -> PGW.PaymentRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class DigitalCurrencyBuilder : PGW.BasePaymentBuilder {
+  @objc override public init(paymentCode: PGW.PaymentCode)
+  @objc public init(channelCode: Swift.String)
+  @objc final public func fxRateId(_ fxRateId: Swift.String) -> PGW.DigitalCurrencyBuilder
+  @objc final public func name(_ name: Swift.String) -> PGW.DigitalCurrencyBuilder
+  @objc final public func email(_ email: Swift.String) -> PGW.DigitalCurrencyBuilder
+  @objc final public func mobileNo(_ mobileNo: Swift.String) -> PGW.DigitalCurrencyBuilder
+  @objc final public func paymentExpiry(_ paymentExpiry: Swift.String) -> PGW.DigitalCurrencyBuilder
+  @objc final public func userAddress(_ userAddress: PGW.UserAddress) -> PGW.DigitalCurrencyBuilder
+  @objc final public func customerNote(_ customerNote: Swift.String) -> PGW.DigitalCurrencyBuilder
+  @objc final public func build() -> PGW.PaymentRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentUIResponseCode : ObjectiveC.NSObject {
+  @objc public static let ValidationFailed: Swift.String
+  @objc public static let ValidationFailedDescription: Swift.String
+  @objc public static let InitializationFailed: Swift.String
+  @objc public static let InitializationFailedDescription: Swift.String
+  @objc public static let TransactionCompleted: Swift.String
+  @objc public static let TransactionCompletedDescription: Swift.String
+  @objc public static let TransactionCancelled: Swift.String
+  @objc public static let TransactionCancelledDescription: Swift.String
+  @objc public static let TransactionFailed: Swift.String
+  @objc public static let TransactionFailedDescription: Swift.String
+  @objc public static let TransactionRetryFailed: Swift.String
+  @objc public static let TransactionRetryFailedDescription: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc final public class PGWSDK : ObjectiveC.NSObject {
+  @objc public static var shared: PGW.PGWSDK {
+    @objc get
+  }
+  @objc final public var pgwSDKParams: PGW.PGWSDKParams! {
+    get
+  }
+  @objc final public class func initialize(params: PGW.PGWSDKParams)
+  final public func clientId() -> Swift.String
+  final public func configuration() -> Swift.String
+  @objc(paymentOptionWithPaymentOptionRequest:response:failure:) final public func paymentOption(paymentOptionRequest request: PGW.PaymentOptionRequest, _ response: @escaping PGW.APIResponse<PGW.PaymentOptionResponse>, _ failure: @escaping PGW.APIFailure)
+  @objc(paymentOptionDetailWithPaymentOptionDetailRequest:response:failure:) final public func paymentOptionDetail(paymentOptionDetailRequest request: PGW.PaymentOptionDetailRequest, _ response: @escaping PGW.APIResponse<PGW.PaymentOptionDetailResponse>, _ failure: @escaping PGW.APIFailure)
+  @objc(proceedTransactionWithTransactionResultRequest:response:failure:) final public func proceedTransaction(transactionResultRequest request: PGW.TransactionResultRequest, _ response: @escaping PGW.APIResponse<PGW.TransactionResultResponse>, _ failure: @escaping PGW.APIFailure)
+  @objc(customerTokenInfoWithCustomerTokenInfoRequest:response:failure:) final public func customerTokenInfo(customerTokenInfoRequest request: PGW.CustomerTokenInfoRequest, _ response: @escaping PGW.APIResponse<PGW.CustomerTokenInfoResponse>, _ failure: @escaping PGW.APIFailure)
+  @objc(exchangeRateWithExchangeRateRequest:response:failure:) final public func exchangeRate(exchangeRateRequest request: PGW.ExchangeRateRequest, _ response: @escaping PGW.APIResponse<PGW.ExchangeRateResponse>, _ failure: @escaping PGW.APIFailure)
+  @objc(userPreferenceWithUserPreferenceRequest:response:failure:) final public func userPreference(userPreferenceRequest request: PGW.UserPreferenceRequest, _ response: @escaping PGW.APIResponse<PGW.UserPreferenceResponse>, _ failure: @escaping PGW.APIFailure)
+  @objc(transactionStatusWithTransactionStatusRequest:response:failure:) final public func transactionStatus(transactionStatusRequest request: PGW.TransactionStatusRequest, _ response: @escaping PGW.APIResponse<PGW.TransactionStatusResponse>, _ failure: @escaping PGW.APIFailure)
+  @objc(systemInitializationWithSystemInitializationRequest:response:failure:) final public func systemInitialization(systemInitializationRequest request: PGW.SystemInitializationRequest, _ response: @escaping PGW.APIResponse<PGW.SystemInitializationResponse>, _ failure: @escaping PGW.APIFailure)
+  @objc(paymentNotificationWithPaymentNotificationRequest:response:failure:) final public func paymentNotification(paymentNotificationRequest request: PGW.PaymentNotificationRequest, _ response: @escaping PGW.APIResponse<PGW.PaymentNotificationResponse>, _ failure: @escaping PGW.APIFailure)
+  @objc(cancelTransactionWithCancelTransactionRequest:response:failure:) final public func cancelTransaction(cancelTransactionRequest request: PGW.CancelTransactionRequest, _ response: @escaping PGW.APIResponse<PGW.CancelTransactionResponse>, _ failure: @escaping PGW.APIFailure)
+  @objc(loyaltyPointInfoWithLoyaltyPointInfoRequest:response:failure:) final public func loyaltyPointInfo(loyaltyPointInfoRequest request: PGW.LoyaltyPointInfoRequest, _ response: @escaping PGW.APIResponse<PGW.LoyaltyPointInfoResponse>, _ failure: @escaping PGW.APIFailure)
+  @objc deinit
+}
+public typealias PGWWebViewNavigationDidStartProvisionalNavigation = (_ url: Swift.String) -> ()
+public typealias PGWWebViewNavigationDecidePolicyForNavigationAction = (_ url: Swift.String) -> ()
+public typealias PGWWebViewNavigationDidFinishNavigation = (_ url: Swift.String) -> ()
+@_inheritsConvenienceInitializers @objc public class BaseCardPaymentBuilder : PGW.BasePaymentBuilder {
+  @objc override public init(paymentCode: PGW.PaymentCode)
+  @objc deinit
+}
+@objc public class BasePaymentBuilder : PGW.BaseModel {
+  @objc public init(paymentCode: PGW.PaymentCode)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class PaymentInfo : PGW.BaseModel {
+  @objc @PGW.SerialName final public var terms: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var promoUrl: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var installmentPlans: [PGW.InstallmentPlan] {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var paymentCustomDatas: [PGW.PaymentCustomData] {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var paymentProvider: PGW.PaymentProvider {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var learnMoreUrl: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var termsConsent: Swift.Bool {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class CustomerTokenPaymentBuilder : PGW.BaseCardPaymentBuilder {
+  @objc(initWithPaymentCode:token:) public init(paymentCode: PGW.PaymentCode, _ token: Swift.String)
+  @objc(initWithChannelCode:token:) public init(channelCode: Swift.String, _ token: Swift.String)
+  @objc final public func expiryMonth(_ month: Swift.Int) -> PGW.CustomerTokenPaymentBuilder
+  @objc final public func expiryYear(_ year: Swift.Int) -> PGW.CustomerTokenPaymentBuilder
+  @objc final public func securityCode(_ securityCode: Swift.String) -> PGW.CustomerTokenPaymentBuilder
+  @objc final public func pin(_ pin: Swift.String) -> PGW.CustomerTokenPaymentBuilder
+  @objc final public func installmentInterestType(_ installmentInterestType: Swift.String) -> PGW.CustomerTokenPaymentBuilder
+  @objc final public func installmentPeriod(_ installmentPeriod: Swift.Int) -> PGW.CustomerTokenPaymentBuilder
+  @objc final public func fxRateId(_ fxRateId: Swift.String) -> PGW.CustomerTokenPaymentBuilder
+  @objc final public func name(_ name: Swift.String) -> PGW.CustomerTokenPaymentBuilder
+  @objc final public func email(_ email: Swift.String) -> PGW.CustomerTokenPaymentBuilder
+  @objc final public func mobileNo(_ mobileNo: Swift.String) -> PGW.CustomerTokenPaymentBuilder
+  @objc final public func paymentExpiry(_ paymentExpiry: Swift.String) -> PGW.CustomerTokenPaymentBuilder
+  @objc final public func userAddress(_ userAddress: PGW.UserAddress) -> PGW.CustomerTokenPaymentBuilder
+  @objc final public func customerNote(_ customerNote: Swift.String) -> PGW.CustomerTokenPaymentBuilder
+  @objc final public func installmentPayLaterPeriod(_ installmentPayLaterPeriod: Swift.Int) -> PGW.CustomerTokenPaymentBuilder
+  @objc final public func loyaltyPoints(_ loyaltyPoints: [PGW.LoyaltyPoint]) -> PGW.CustomerTokenPaymentBuilder
+  @objc final public func build() -> PGW.PaymentRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class InternetBankingBuilder : PGW.BaseAlternativePaymentMethodBuilder {
+  @objc override public init(paymentCode: PGW.PaymentCode)
+  @objc(initWithChannelCode:agentCode:agentChannelCode:) override public init(channelCode: Swift.String, _ agentCode: Swift.String, _ agentChannelCode: Swift.String)
+  @objc final public func fxRateId(_ fxRateId: Swift.String) -> PGW.InternetBankingBuilder
+  @objc final public func name(_ name: Swift.String) -> PGW.InternetBankingBuilder
+  @objc final public func email(_ email: Swift.String) -> PGW.InternetBankingBuilder
+  @objc final public func mobileNo(_ mobileNo: Swift.String) -> PGW.InternetBankingBuilder
+  @objc final public func paymentExpiry(_ paymentExpiry: Swift.String) -> PGW.InternetBankingBuilder
+  @objc final public func userAddress(_ userAddress: PGW.UserAddress) -> PGW.InternetBankingBuilder
+  @objc final public func customerNote(_ customerNote: Swift.String) -> PGW.InternetBankingBuilder
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class DigitalPaymentBuilder : PGW.BasePaymentBuilder {
+  @objc override public init(paymentCode: PGW.PaymentCode)
+  @objc public init(channelCode: Swift.String)
+  @objc final public func accountNo(_ accountNo: Swift.String) -> PGW.DigitalPaymentBuilder
+  @objc final public func tokenize(_ tokenize: Swift.Bool) -> PGW.DigitalPaymentBuilder
+  @objc final public func token(_ token: Swift.String) -> PGW.DigitalPaymentBuilder
+  @objc final public func fxRateId(_ fxRateId: Swift.String) -> PGW.DigitalPaymentBuilder
+  @objc final public func name(_ name: Swift.String) -> PGW.DigitalPaymentBuilder
+  @objc final public func email(_ email: Swift.String) -> PGW.DigitalPaymentBuilder
+  @objc final public func mobileNo(_ mobileNo: Swift.String) -> PGW.DigitalPaymentBuilder
+  @objc final public func paymentExpiry(_ paymentExpiry: Swift.String) -> PGW.DigitalPaymentBuilder
+  @objc final public func userAddress(_ userAddress: PGW.UserAddress) -> PGW.DigitalPaymentBuilder
+  @objc final public func customerNote(_ customerNote: Swift.String) -> PGW.DigitalPaymentBuilder
+  @objc final public func build() -> PGW.PaymentRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class CardNoValidation : PGW.BaseModel {
+  @objc @PGW.SerialName final public var prefixes: [Swift.String] {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var regex: Swift.String {
+    @objc get
+  }
+  @objc @PGW.SerialName final public var luhn: Swift.Bool {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc final public class TransactionResultRequestBuilder : PGW.BaseModel {
+  @objc public init(paymentToken: Swift.String)
+  @objc final public func clientId(_ clientId: Swift.String) -> PGW.TransactionResultRequestBuilder
+  @objc final public func locale(_ locale: Swift.String) -> PGW.TransactionResultRequestBuilder
+  @objc(withPaymentRequest:) final public func with(_ paymentRequest: PGW.PaymentRequest) -> PGW.TransactionResultRequestBuilder
+  @objc(withPaymentUIRequest:) final public func with(_ paymentUIRequest: PGW.PaymentUIRequest) -> PGW.TransactionResultRequestBuilder
+  @objc final public func build() -> PGW.TransactionResultRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class PGWSDKParamsBuilder : PGW.BaseModel {
+  @objc public init(apiEnvironment: PGW.APIEnvironment)
+  @objc final public func clientId(_ clientId: Swift.String) -> PGW.PGWSDKParamsBuilder
+  @objc final public func locale(_ locale: Swift.String) -> PGW.PGWSDKParamsBuilder
+  @objc final public func log(_ enable: Swift.Bool) -> PGW.PGWSDKParamsBuilder
+  @objc final public func build() -> PGW.PGWSDKParams
+  @objc public static func parse(_ json: Swift.String?) -> PGW.PGWSDKParams
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class CardPaymentBuilder : PGW.BaseCardPaymentBuilder {
+  @objc override public init(paymentCode: PGW.PaymentCode)
+  @objc(initWithPaymentCode:cardNo:) public init(paymentCode: PGW.PaymentCode, _ cardNo: Swift.String)
+  @objc public init(channelCode: Swift.String)
+  @objc(initWithChannelCode:cardNo:) public init(channelCode: Swift.String, _ cardNo: Swift.String)
+  @objc final public func expiryMonth(_ month: Swift.Int) -> PGW.CardPaymentBuilder
+  @objc final public func expiryYear(_ year: Swift.Int) -> PGW.CardPaymentBuilder
+  @objc final public func securityCode(_ securityCode: Swift.String) -> PGW.CardPaymentBuilder
+  @objc final public func pin(_ pin: Swift.String) -> PGW.CardPaymentBuilder
+  @objc final public func bank(_ bank: Swift.String) -> PGW.CardPaymentBuilder
+  @objc final public func country(_ country: Swift.String) -> PGW.CardPaymentBuilder
+  @objc final public func tokenize(_ tokenize: Swift.Bool) -> PGW.CardPaymentBuilder
+  @objc final public func installmentInterestType(_ installmentInterestType: Swift.String) -> PGW.CardPaymentBuilder
+  @objc final public func installmentPeriod(_ installmentPeriod: Swift.Int) -> PGW.CardPaymentBuilder
+  @objc final public func fxRateId(_ fxRateId: Swift.String) -> PGW.CardPaymentBuilder
+  @objc final public func name(_ name: Swift.String) -> PGW.CardPaymentBuilder
+  @objc final public func email(_ email: Swift.String) -> PGW.CardPaymentBuilder
+  @objc final public func mobileNo(_ mobileNo: Swift.String) -> PGW.CardPaymentBuilder
+  @objc final public func paymentExpiry(_ paymentExpiry: Swift.String) -> PGW.CardPaymentBuilder
+  @objc final public func userAddress(_ userAddress: PGW.UserAddress) -> PGW.CardPaymentBuilder
+  @objc final public func customerNote(_ customerNote: Swift.String) -> PGW.CardPaymentBuilder
+  @objc final public func installmentPayLaterPeriod(_ installmentPayLaterPeriod: Swift.Int) -> PGW.CardPaymentBuilder
+  @objc final public func loyaltyPoints(_ loyaltyPoints: [PGW.LoyaltyPoint]) -> PGW.CardPaymentBuilder
+  @objc final public func build() -> PGW.PaymentRequest
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc final public class UniversalPaymentBuilder : PGW.BasePaymentBuilder {
+  @objc override public init(paymentCode: PGW.PaymentCode)
+  @objc(initWithChannelCode:agentCode:agentChannelCode:) public init(channelCode: Swift.String, _ agentCode: Swift.String, _ agentChannelCode: Swift.String)
+  @objc final public func accountNo(_ accountNo: Swift.String) -> PGW.UniversalPaymentBuilder
+  @objc final public func cardNo(_ cardNo: Swift.String) -> PGW.UniversalPaymentBuilder
+  @objc final public func expiryMonth(_ month: Swift.Int) -> PGW.UniversalPaymentBuilder
+  @objc final public func expiryYear(_ year: Swift.Int) -> PGW.UniversalPaymentBuilder
+  @objc final public func securityCode(_ securityCode: Swift.String) -> PGW.UniversalPaymentBuilder
+  @objc final public func pin(_ pin: Swift.String) -> PGW.UniversalPaymentBuilder
+  @objc final public func bank(_ bank: Swift.String) -> PGW.UniversalPaymentBuilder
+  @objc final public func country(_ country: Swift.String) -> PGW.UniversalPaymentBuilder
+  @objc final public func tokenize(_ tokenize: Swift.Bool) -> PGW.UniversalPaymentBuilder
+  @objc final public func installmentInterestType(_ installmentInterestType: Swift.String) -> PGW.UniversalPaymentBuilder
+  @objc final public func installmentPeriod(_ installmentPeriod: Swift.Int) -> PGW.UniversalPaymentBuilder
+  @objc final public func token(_ token: Swift.String) -> PGW.UniversalPaymentBuilder
+  @objc final public func qrType(_ type: Swift.String) -> PGW.UniversalPaymentBuilder
+  @objc final public func fxRateId(_ fxRateId: Swift.String) -> PGW.UniversalPaymentBuilder
+  @objc final public func name(_ name: Swift.String) -> PGW.UniversalPaymentBuilder
+  @objc final public func email(_ email: Swift.String) -> PGW.UniversalPaymentBuilder
+  @objc final public func mobileNo(_ mobileNo: Swift.String) -> PGW.UniversalPaymentBuilder
+  @objc final public func paymentExpiry(_ paymentExpiry: Swift.String) -> PGW.UniversalPaymentBuilder
+  @objc final public func userAddress(_ userAddress: PGW.UserAddress) -> PGW.UniversalPaymentBuilder
+  @objc final public func customerNote(_ customerNote: Swift.String) -> PGW.UniversalPaymentBuilder
+  @objc final public func installmentPayLaterPeriod(_ installmentPayLaterPeriod: Swift.Int) -> PGW.UniversalPaymentBuilder
+  @objc final public func loyaltyPoints(_ loyaltyPoints: [PGW.LoyaltyPoint]) -> PGW.UniversalPaymentBuilder
+  @objc final public func issuedMonth(_ month: Swift.Int) -> PGW.UniversalPaymentBuilder
+  @objc final public func issuedYear(_ year: Swift.Int) -> PGW.UniversalPaymentBuilder
+  @objc final public func build() -> PGW.PaymentRequest
+  @objc deinit
+}
+extension PGW.BaseTransactionInfo : Swift.Decodable {}
+extension PGW.BaseTransactionInfo : Swift.Encodable {}
+extension PGW.BasePaymentChannel : Swift.Decodable {}
+extension PGW.BasePaymentChannel : Swift.Encodable {}
+extension PGW.InstallmentPlan : Swift.Decodable {}
+extension PGW.InstallmentPlan : Swift.Encodable {}
+extension PGW.UserPreference : Swift.Decodable {}
+extension PGW.UserPreference : Swift.Encodable {}
+extension PGW.PaymentCode : Swift.Decodable {}
+extension PGW.PaymentCode : Swift.Encodable {}
+extension PGW.ConfigurationInfo : Swift.Decodable {}
+extension PGW.ConfigurationInfo : Swift.Encodable {}
+extension PGW.PaymentInput : Swift.Decodable {}
+extension PGW.PaymentInput : Swift.Encodable {}
+extension PGW.BaseRequest : Swift.Decodable {}
+extension PGW.BaseRequest : Swift.Encodable {}
+extension PGW.UserAddress : Swift.Decodable {}
+extension PGW.UserAddress : Swift.Encodable {}
+extension PGW.BaseResponse : Swift.Decodable {}
+extension PGW.BaseResponse : Swift.Encodable {}
+extension PGW.CommonValidation : Swift.Decodable {}
+extension PGW.CommonValidation : Swift.Encodable {}
+extension PGW.BaseUserAddress : Swift.Decodable {}
+extension PGW.BaseUserAddress : Swift.Encodable {}
+extension PGW.PaymentConfiguration : Swift.Decodable {}
+extension PGW.PaymentConfiguration : Swift.Encodable {}
+extension PGW.PaymentProvider : Swift.Decodable {}
+extension PGW.PaymentProvider : Swift.Encodable {}
+extension PGW.AmountValidation : Swift.Decodable {}
+extension PGW.AmountValidation : Swift.Encodable {}
+extension PGW.TransactionResultAdditionalInfo : Swift.Decodable {}
+extension PGW.TransactionResultAdditionalInfo : Swift.Encodable {}
+extension PGW.TransactionStatusAdditionalInfo : Swift.Decodable {}
+extension PGW.TransactionStatusAdditionalInfo : Swift.Encodable {}
+extension PGW.SystemLocale : Swift.Decodable {}
+extension PGW.SystemLocale : Swift.Encodable {}
+extension PGW.BaseExchangeRate : Swift.Decodable {}
+extension PGW.BaseExchangeRate : Swift.Encodable {}
+extension PGW.BaseMerchantInfo : Swift.Decodable {}
+extension PGW.BaseMerchantInfo : Swift.Encodable {}
+extension PGW.RecurringInfo : Swift.Decodable {}
+extension PGW.RecurringInfo : Swift.Encodable {}
+extension PGW.PaymentResultAdditionalInfo : Swift.Decodable {}
+extension PGW.PaymentResultAdditionalInfo : Swift.Encodable {}
+extension PGW.PaymentValidation : Swift.Decodable {}
+extension PGW.PaymentValidation : Swift.Encodable {}
+extension PGW.PaymentChannel : Swift.Decodable {}
+extension PGW.PaymentChannel : Swift.Encodable {}
+extension PGW.ExchangeRate : Swift.Decodable {}
+extension PGW.ExchangeRate : Swift.Encodable {}
+extension PGW.SecurePayAPIEnvironment : Swift.Equatable {}
+extension PGW.SecurePayAPIEnvironment : Swift.Hashable {}
+extension PGW.SecurePayAPIEnvironment : Swift.RawRepresentable {}
+extension PGW.LoyaltyPoint : Swift.Decodable {}
+extension PGW.LoyaltyPoint : Swift.Encodable {}
+extension PGW.PaymentCustomData : Swift.Decodable {}
+extension PGW.PaymentCustomData : Swift.Encodable {}
+extension PGW.CustomerTokenInfo : Swift.Decodable {}
+extension PGW.CustomerTokenInfo : Swift.Encodable {}
+extension PGW.PaymentItemInfo : Swift.Decodable {}
+extension PGW.PaymentItemInfo : Swift.Encodable {}
+extension PGW.SystemInitialization : Swift.Decodable {}
+extension PGW.SystemInitialization : Swift.Encodable {}
+extension PGW.PaymentValidationAdditional : Swift.Decodable {}
+extension PGW.PaymentValidationAdditional : Swift.Encodable {}
+extension PGW.PaymentNotification : Swift.Decodable {}
+extension PGW.PaymentNotification : Swift.Encodable {}
+extension PGW.UserInfo : Swift.Decodable {}
+extension PGW.UserInfo : Swift.Encodable {}
+extension PGW.UserPreferencePaymentChannel : Swift.Decodable {}
+extension PGW.UserPreferencePaymentChannel : Swift.Encodable {}
+extension PGW.PaymentData : Swift.Decodable {}
+extension PGW.PaymentData : Swift.Encodable {}
+extension PGW.FXRate : Swift.Decodable {}
+extension PGW.FXRate : Swift.Encodable {}
+extension PGW.CardTypeValidation : Swift.Decodable {}
+extension PGW.CardTypeValidation : Swift.Encodable {}
+extension PGW.LoyaltyPointReward : Swift.Decodable {}
+extension PGW.LoyaltyPointReward : Swift.Encodable {}
+extension PGW.InfoFilter : Swift.Decodable {}
+extension PGW.InfoFilter : Swift.Encodable {}
+extension PGW.APIEnvironment : Swift.Equatable {}
+extension PGW.APIEnvironment : Swift.Hashable {}
+extension PGW.APIEnvironment : Swift.RawRepresentable {}
+extension PGW.PaymentRequest : Swift.Decodable {}
+extension PGW.PaymentRequest : Swift.Encodable {}
+extension PGW.UserPreferenceInfo : Swift.Decodable {}
+extension PGW.UserPreferenceInfo : Swift.Encodable {}
+extension PGW.PaymentContext : Swift.Decodable {}
+extension PGW.PaymentContext : Swift.Encodable {}
+extension PGW.PaymentInfo : Swift.Decodable {}
+extension PGW.PaymentInfo : Swift.Encodable {}
+extension PGW.CardNoValidation : Swift.Decodable {}
+extension PGW.CardNoValidation : Swift.Encodable {}
+extension PGW.PGWSDKParamsBuilder : Swift.Decodable {}
+extension PGW.PGWSDKParamsBuilder : Swift.Encodable {}

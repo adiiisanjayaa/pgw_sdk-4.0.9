@@ -1,0 +1,78 @@
+group 'com.ccpp.pgw.sdk.flutter'
+version '4.0.0'
+
+buildscript {
+    ext.kotlin_version = '1.9.25'
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.7.2'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+
+android {
+    namespace 'com.ccpp.pgw.sdk.flutter'
+    compileSdk 34
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+        test.java.srcDirs += 'src/test/kotlin'
+    }
+
+    defaultConfig {
+        minSdkVersion 19
+    }
+
+    dependencies {
+        testImplementation 'org.jetbrains.kotlin:kotlin-test'
+        testImplementation 'org.mockito:mockito-core:5.1.1'
+
+        //2C2P PGW Flutter SDK
+        implementation "androidx.webkit:webkit:1.12.1"
+        implementation "com.fasterxml.jackson.module:jackson-module-kotlin:2.13+"
+
+        //2C2P PGW SDK
+        implementation "com.2c2p:pgw-sdk:4.7.1"
+
+        //2C2P PGW SDK HELPER
+        implementation "com.2c2p:pgw-sdk-helper:4.2.1"
+
+        implementation "com.2c2p:pgw-sdk-helper-zalopay:3.1.0"
+        implementation "com.google.android.gms:play-services-wallet:19.4.0"
+    }
+
+    testOptions {
+        unitTests.all {
+            useJUnitPlatform()
+
+            testLogging {
+               events "passed", "skipped", "failed", "standardOut", "standardError"
+               outputs.upToDateWhen {false}
+               showStandardStreams = true
+            }
+        }
+    }
+}
